@@ -8,6 +8,13 @@
                     @if(auth()->user()->role === 'admin')
                         <th>Pelanggan</th>
                     @endif
+                    
+                    @if(auth()->user()->role === 'admin' && $reservasi->pembayaran?->status_pembayaran === 'menunggu')
+                        <form action="{{ route('pembayaran.verifikasi', $reservasi) }}" method="POST" class="d-inline">
+                        @csrf @method('PATCH')
+                        <button class="btn btn-sm btn-warning">Verifikasi Bayar</button>
+                        </form>
+                    @endif
                     <th>Lapangan</th>
                     <th>Tanggal</th>
                     <th>Jam</th>

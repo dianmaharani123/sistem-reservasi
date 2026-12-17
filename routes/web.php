@@ -20,7 +20,7 @@ Route::get('/dashboard', function () {
             'total_lapangan' => Lapangan::count(),
             'pending' => Reservasi::where('status', 'pending')->count(),
             'confirmed' => Reservasi::where('status', 'confirmed')->count(),
-            'pendapatan' => Pembayaran::sum('jumlah'),
+            'pendapatan' => Pembayaran::where('status_pembayaran', 'lunas')->sum('jumlah'),
         ];
         $recent = Reservasi::with(['user', 'lapangan'])->latest()->take(5)->get();
     } else {
@@ -67,6 +67,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reservasi', [ReservasiController::class, 'index'])->name('reservasi.index');
     Route::get('/reservasi/{reservasi}', [ReservasiController::class, 'show'])->name('reservasi.show');
     Route::delete('/reservasi/{reservasi}', [ReservasiController::class, 'destroy'])->name('reservasi.destroy');
+    Route::patch('/reservasi/{reservasi}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
